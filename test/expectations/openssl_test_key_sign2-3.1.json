@@ -25,7 +25,7 @@
       {
         "name": "arg",
         "class": "Array",
-        "value": "[e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, the document]",
+        "value": "[OpenSSL::Digest::SHA256[SHA256, e3b0c442...], the document]",
         "kind": "rest",
         "size": 2
       }

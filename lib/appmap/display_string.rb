@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'value_inspector'
+
 module AppMap
   # Formatters that describe values of particular classes in recordings, in
   # place of their #to_s.
@@ -28,9 +30,18 @@ module AppMap
       end
 
       # @return [String, nil] the description of value, or nil if no formatter
-      #   applies to it.
+      #   applies to it. If the formatter fails, the class name: a formatter is
+      #   often there because #to_s isn't safe to record, so falling back to it
+      #   would be wrong.
       def format(value)
-        formatter_for(value.class)&.call(value)
+        formatter = formatter_for(value.class)
+        return unless formatter
+
+        begin
+          formatter.call(value)
+        rescue StandardError
+          ValueInspector.best_class_name(value)
+        end
       end
 
       private
@@ -64,3 +75,5 @@ end
 
 require_relative 'display_string/file'
 require_relative 'display_string/net_http'
+require_relative 'display_string/digest'
+require_relative 'display_string/openssl'
