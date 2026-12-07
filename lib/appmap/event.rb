@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'date'
 require 'weakref'
 require_relative './value_inspector'
 require_relative './display_string'
