@@ -2,10 +2,13 @@ plugins:
   - '@semantic-release/commit-analyzer'
   - '@semantic-release/release-notes-generator'
   - '@semantic-release/changelog'
-  - 'semantic-release-rubygem'
+  - - '@semantic-release/exec'
+    - prepareCmd: >-
+        sed -i -E "s/^(  VERSION = ').*'$/\1${nextRelease.version}'/"
+        lib/appmap/version.rb &&
+        grep -q "VERSION = '${nextRelease.version}'" lib/appmap/version.rb
   - - '@semantic-release/git'
     - assets:
         - CHANGELOG.md
-        - appmap.gemspec
         - lib/appmap/version.rb
   - '@semantic-release/github'

@@ -1,0 +1,54 @@
+name: Publish
+
+# Pushes the gem to RubyGems.org when semantic-release (in ci.yml) publishes
+# a GitHub release. Kept separate from ci.yml so that only this small job,
+# which runs no third-party npm code, can mint a RubyGems push token.
+#
+# Run it manually (workflow_dispatch) to check the trusted publisher setup:
+# it builds the gem and exchanges the OIDC token, but doesn't push.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    # The RubyGems.org trusted publisher is bound to this environment.
+    environment: rubygems
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+
+      - name: Check the version matches the release tag
+        if: github.event_name == 'release'
+        run: |
+          version=$(ruby -Ilib -rappmap/version -e 'print AppMap::VERSION')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::lib/appmap/version.rb has $version, but the release tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Build the gem
+        run: gem build appmap.gemspec
+
+      - name: Configure RubyGems credentials
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+
+      - name: Push the gem
+        if: github.event_name == 'release'
+        run: gem push appmap-*.gem

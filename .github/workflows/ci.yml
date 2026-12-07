@@ -49,9 +49,11 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/master'
 
+    # semantic-release pushes, tags and creates the GitHub release with the
+    # App token. Publishing the gem happens in publish.yml, triggered by that
+    # release, so this job never gets RubyGems credentials.
     permissions:
-      contents: write
-      id-token: write  # required for RubyGems trusted publishing
+      contents: read
 
     steps:
       - name: Generate GitHub App token
@@ -66,27 +68,19 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.0'
-          bundler-cache: true
-
       - uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          node-version: 26
 
       - name: Install semantic-release
         run: |
           npm i -g \
-            semantic-release \
-            @semantic-release/git \
-            @semantic-release/changelog \
-            semantic-release-rubygem
-
-      - name: Configure RubyGems credentials
-        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+            semantic-release@26 \
+            @semantic-release/changelog@7 \
+            @semantic-release/exec@7 \
+            @semantic-release/git@11
 
       - name: Release
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: ./release.sh
+        run: semantic-release
