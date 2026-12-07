@@ -1,12 +1,27 @@
-- method: OpenSSL::PKey::PKey#sign
+- methods:
+  - OpenSSL::PKey::PKey#sign
+  - OpenSSL::PKey::PKey#verify
+  # From sign_raw to derive, these are new in openssl gem 3.0 (Ruby 3.1), and
+  # aren't hooked in older versions, as they don't exist. In 3.0 and later,
+  # legacy methods such as DSA#syssign, EC#dsa_sign_asn1, EC#dh_compute_key
+  # and RSA#private_encrypt are implemented with them, so they're recorded too.
+  - OpenSSL::PKey::PKey#sign_raw
+  - OpenSSL::PKey::PKey#verify_raw
+  - OpenSSL::PKey::PKey#verify_recover
+  - OpenSSL::PKey::PKey#encrypt
+  - OpenSSL::PKey::PKey#decrypt
+  - OpenSSL::PKey::PKey#derive
+  - OpenSSL::PKey::RSA#sign_pss
+  - OpenSSL::PKey::RSA#verify_pss
   label: crypto.pkey
   handler_class: AppMap::Handler::OpenSSLHandler
 - methods:
   - OpenSSL::X509::Request#sign
   - OpenSSL::X509::Request#verify
-  label: crypto.x509
-  handler_class: AppMap::Handler::OpenSSLHandler
-- method: OpenSSL::X509::Certificate#sign
+  - OpenSSL::X509::Certificate#sign
+  - OpenSSL::X509::Certificate#verify
+  - OpenSSL::X509::CRL#sign
+  - OpenSSL::X509::CRL#verify
   label: crypto.x509
   handler_class: AppMap::Handler::OpenSSLHandler
 - methods:
