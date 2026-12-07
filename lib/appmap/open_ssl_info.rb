@@ -20,6 +20,22 @@ module AppMap
       end.compact
     end
 
+    # @return [String, nil] the canonical OpenSSL name of a digest given as an
+    #   OpenSSL::Digest or by name, e.g. "SHA256" for "sha256"; nil for
+    #   anything else, including names OpenSSL doesn't know.
+    def digest_name(digest)
+      case digest
+      when ::OpenSSL::Digest
+        digest.name
+      when String, Symbol
+        begin
+          ::OpenSSL::Digest.new(digest.to_s).name
+        rescue StandardError
+          nil
+        end
+      end
+    end
+
     # The SHA-256 of the key's DER-encoded SubjectPublicKeyInfo, the same value
     # used for public key pinning. It identifies a key across recordings without
     # revealing anything about the private key, and can be reproduced with
