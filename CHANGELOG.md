@@ -1,3 +1,19 @@
+# [1.2.0](https://github.com/getappmap/appmap-ruby/compare/v1.1.1...v1.2.0) (2026-12-07)
+
+### Bug Fixes
+
+* bind WEBrick to 127.0.0.1 and replace sleep with spin-wait ([ceab409](https://github.com/getappmap/appmap-ruby/commit/ceab40969b83ca57dd237c50dbe8949ccf8ad9d4))
+* Record class methods that share a name with an instance method ([446b285](https://github.com/getappmap/appmap-ruby/commit/446b2855e8b503297cd465de086b7611bb50a27b))
+* **swagger:** The swagger task no longer fails on Ruby 4.0 without rdoc ([3825221](https://github.com/getappmap/appmap-ruby/commit/3825221db3967fab4b0bfe6c2e0d6e55ebc461da))
+* **swagger:** The swagger task no longer fails with RDoc 8 ([1c56be7](https://github.com/getappmap/appmap-ruby/commit/1c56be7782dbc72ba5db97e73060b1aa29a5e211))
+* use Gem::Specification.find_by_name in test framework detector ([39dcc33](https://github.com/getappmap/appmap-ruby/commit/39dcc337d9d6e12b5c93aa5456c71844c2e8ad26))
+* Use require instead of require_relative to load extension ([58070ca](https://github.com/getappmap/appmap-ruby/commit/58070ca9092514234e6a7639bf5a98dba09dbd99))
+
+### Features
+
+* Support Ruby 3.4 ([bb780fa](https://github.com/getappmap/appmap-ruby/commit/bb780fac5e5c93fb4dc4c1e13b131dc3e70d2a10))
+* Support Ruby 4.0 ([abb912f](https://github.com/getappmap/appmap-ruby/commit/abb912ff5e097d8500f5313c0ff361996586f0cd))
+
 ## [1.1.1](https://github.com/getappmap/appmap-ruby/compare/v1.1.0...v1.1.1) (2024-12-13)
 
 
