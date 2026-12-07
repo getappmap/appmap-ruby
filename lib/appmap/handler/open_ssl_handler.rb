@@ -3,17 +3,19 @@ require 'appmap/open_ssl_info'
 
 module AppMap
   module Handler
-    # Labels the receiver of OpenSSL calls with the algorithms they use, e.g.
+    # Labels OpenSSL calls with the algorithms they use, e.g.
     # crypto.algorithm.AES-256-GCM for a cipher, or crypto.algorithm.EC,
     # crypto.curve.prime256v1 and crypto.algorithm.SHA256 for signing with an
-    # EC key.
+    # EC key. These describe the call, not the function (the same PKey#sign
+    # signs with RSA in one call and EC in the next), so they go on the call
+    # event, not in the class map.
     class OpenSSLHandler < FunctionHandler
       def handle_call(receiver, args)
         super.tap do |event|
           labels = algorithm_labels(receiver, args)
           next if labels.empty?
 
-          event.receiver[:labels] = ((event.receiver[:labels] || []) + labels).uniq
+          event.labels = ((event.labels || []) + labels).uniq
         end
       end
 
