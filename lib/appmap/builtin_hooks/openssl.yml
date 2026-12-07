@@ -1,11 +1,14 @@
 - method: OpenSSL::PKey::PKey#sign
   label: crypto.pkey
+  handler_class: AppMap::Handler::OpenSSLHandler
 - methods:
   - OpenSSL::X509::Request#sign
   - OpenSSL::X509::Request#verify
   label: crypto.x509
+  handler_class: AppMap::Handler::OpenSSLHandler
 - method: OpenSSL::X509::Certificate#sign
   label: crypto.x509
+  handler_class: AppMap::Handler::OpenSSLHandler
 - methods:
   - OpenSSL::PKCS5#pbkdf2_hmac
   - OpenSSL::PKCS5#pbkdf2_hmac_sha1

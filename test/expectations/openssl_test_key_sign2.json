@@ -36,7 +36,12 @@
       }
     ],
     "receiver": {
-      "class": "OpenSSL::PKey::RSA"
+      "class": "OpenSSL::PKey::RSA",
+      "labels": [
+        "crypto.algorithm.RSA",
+        "crypto.key_size.2048",
+        "crypto.algorithm.SHA256"
+      ]
     }
   },
   {
