@@ -27,6 +27,7 @@ class OpenSSLTest < Minitest::Test
       appmap_file = 'appmap.json'
 
       assert File.file?(appmap_file), 'appmap output file does not exist'
+      refute_includes File.read(appmap_file), 'PRIVATE KEY', 'appmap contains a private key'
       appmap = JSON.parse(File.read(appmap_file))
       assert_equal AppMap::APPMAP_FORMAT_VERSION, appmap['version']
       assert_equal [ { 'recorder' => 'lib/openssl_key_sign.rb' } ], appmap['metadata']

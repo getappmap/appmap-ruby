@@ -99,5 +99,52 @@ describe 'display_string' do
     it 'falls back to #to_s without one' do
       compare_display_string Class.new { def to_s = 'plain' }.new, 'plain'
     end
+    it 'shows the class name, not #to_s, if the formatter fails' do
+      DisplayString.register('DisplayStringSpecBase') { |_| raise 'oops' }
+      compare_display_string base.new, 'DisplayStringSpecBase'
+    end
+  end
+
+  context 'for cryptographic objects' do
+    require 'openssl'
+    require 'digest'
+
+    # Key fingerprints need PKey#public_to_der, from openssl gem 3.0 (Ruby 3.1).
+    fingerprint = OpenSSL::PKey::PKey.method_defined?(:public_to_der) ? /, SHA256:[A-Za-z0-9+\/]{43}/ : //
+
+    it 'RSA key shows the key size, not the private key' do
+      key = OpenSSL::PKey::RSA.new(2048)
+      expect(display_string(key)).to match(/\AOpenSSL::PKey::RSA\[2048 bits#{fingerprint}\]\z/)
+    end
+    it 'EC key shows the curve' do
+      key = OpenSSL::PKey::EC.generate('prime256v1')
+      expect(display_string(key)).to match(/\AOpenSSL::PKey::EC\[prime256v1#{fingerprint}\]\z/)
+    end
+    it 'generic key shows the algorithm' do
+      skip 'needs openssl gem >= 3.0' unless OpenSSL::PKey.respond_to?(:generate_key)
+      key = OpenSSL::PKey.generate_key('ED25519')
+      expect(display_string(key)).to match(/\AOpenSSL::PKey::PKey\[ED25519#{fingerprint}\]\z/)
+    end
+    it 'key fingerprint is the SHA-256 of the public key, so it matches for the public half' do
+      skip 'needs openssl gem >= 3.0' unless OpenSSL::PKey::PKey.method_defined?(:public_to_der)
+      key = OpenSSL::PKey::EC.generate('prime256v1')
+      public_key = OpenSSL::PKey.read(key.public_to_pem)
+      expect(display_string(public_key)).to eq(display_string(key))
+      expect(display_string(key)).to include([ Digest::SHA256.digest(key.public_to_der) ].pack('m0').delete('='))
+    end
+    it 'OpenSSL::Digest shows the algorithm and a prefix of the hash' do
+      compare_display_string OpenSSL::Digest.new('sha256'), 'OpenSSL::Digest[SHA256, e3b0c442...]'
+      compare_display_string OpenSSL::Digest.new('sha256').update('secret'), 'OpenSSL::Digest[SHA256, 2bb80d53...]'
+    end
+    it 'OpenSSL::HMAC shows a prefix of the MAC' do
+      compare_display_string OpenSSL::HMAC.new('key', 'SHA256'), 'OpenSSL::HMAC[5d5d1395...]'
+    end
+    it 'Digest shows a prefix of the hash' do
+      compare_display_string Digest::SHA256.new.update('secret'), 'Digest::SHA256[2bb80d53...]'
+    end
+    it 'OpenSSL::Cipher shows the algorithm' do
+      # Not GCM: OpenSSL 1.1 (used by Ruby 3.0) names it id-aes256-GCM.
+      compare_display_string OpenSSL::Cipher.new('aes-256-cbc'), 'OpenSSL::Cipher[AES-256-CBC]'
+    end
   end
 end
