@@ -5,7 +5,7 @@ module AppMap
 
   VERSION = '1.3.0'
 
-  APPMAP_FORMAT_VERSION = '1.12.0'
+  APPMAP_FORMAT_VERSION = '1.15.0'
 
   SUPPORTED_RUBY_VERSIONS = %w[2.5 2.6 2.7 3.0 3.1 3.2 3.3 3.4 4.0].freeze
 

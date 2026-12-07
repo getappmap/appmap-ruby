@@ -145,6 +145,8 @@ module AppMap
 
     class MethodCall < MethodEvent
       attr_accessor :defined_class, :method_id, :path, :lineno, :parameters, :receiver, :static
+      # Labels of this particular call, on top of the function's labels in the class map.
+      attr_accessor :labels
 
       MethodMetadata = Struct.new(:defined_class, :method_id, :path, :lineno, :static)
 
@@ -235,6 +237,7 @@ module AppMap
           h[:static] = static
           h[:parameters] = parameters
           h[:receiver] = receiver
+          h[:labels] = labels
           h.delete_if { |_, v| v.nil? }
         end
       end
