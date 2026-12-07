@@ -23,7 +23,9 @@ gem 'benchmark'
 group :development, :test do
   gem 'appmap', path: '../../..'
   gem 'cucumber-rails', require: false
-  gem 'rspec-rails'
+  # pin: with no lower bound, cucumber-rails >= 4.2 on Ruby >= 3.3 pulls in
+  # diff-lcs 2, and bundler then "solves" it with the 2010-era rspec-rails 1.3.4
+  gem 'rspec-rails', '>= 6'
   gem "rswag-specs", "~> 2.8.0" # RSwag - Swagger-based DSL for rspec & accompanying rake task for generating Swagger files
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'pry-byebug'
