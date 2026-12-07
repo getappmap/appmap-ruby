@@ -2,6 +2,7 @@
 
 require 'weakref'
 require_relative './value_inspector'
+require_relative './display_string'
 
 module AppMap
   module Event
@@ -94,12 +95,9 @@ module AppMap
             result = value.keys[0...MAX_HASH_ENUMERATION].map{|key| "#{display_string(key)}=>#{display_string(value[key])}"}.join(', ')
             result << " (...#{value.size - MAX_HASH_ENUMERATION} more entries)" if value.size > MAX_HASH_ENUMERATION
             [ [ '{', result, '}' ].join, true ]
-          when File
-            [ "#{value.class}[path=#{value.path}]", true ]
-          when Net::HTTP
-            [ "#{value.class}[#{value.address}:#{value.port}]", true ]
-          when Net::HTTPGenericRequest
-            [ "#{value.class}[#{value.method} #{value.path}]", true ]
+          else
+            formatted = DisplayString.format(value)
+            [ formatted, true ] if formatted
           end
         rescue StandardError
           nil
