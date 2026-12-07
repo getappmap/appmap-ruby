@@ -1,3 +1,14 @@
+# [1.3.0](https://github.com/getappmap/appmap-ruby/compare/v1.2.0...v1.3.0) (2026-12-07)
+
+### Bug Fixes
+
+* Don't record private keys in recordings ([b97717b](https://github.com/getappmap/appmap-ruby/commit/b97717b9c7bf491ea816db3cd17a7f65a9d10ea7))
+
+### Features
+
+* Label signing calls with the algorithm, curve, key size and digest ([9ac7583](https://github.com/getappmap/appmap-ruby/commit/9ac7583feab8c81ddc902514e1e6b7999b78d52b)), closes [#371](https://github.com/getappmap/appmap-ruby/issues/371)
+* Record verification, raw signing, encryption and key derivation with keys ([4da7c5f](https://github.com/getappmap/appmap-ruby/commit/4da7c5f593bbf668df39074c1e04472534eee3e5)), closes [EC#dsa_sign_asn1](https://github.com/EC/issues/dsa_sign_asn1)
+
 # [1.2.0](https://github.com/getappmap/appmap-ruby/compare/v1.1.1...v1.2.0) (2026-12-07)
 
 ### Bug Fixes

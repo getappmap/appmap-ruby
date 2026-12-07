@@ -3,7 +3,7 @@
 module AppMap
   URL = 'https://github.com/applandinc/appmap-ruby'
 
-  VERSION = '1.2.0'
+  VERSION = '1.3.0'
 
   APPMAP_FORMAT_VERSION = '1.12.0'
 
