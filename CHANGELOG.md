@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/getappmap/appmap-ruby/compare/v1.3.0...v1.3.1) (2026-12-08)
+
+### Bug Fixes
+
+* Put crypto algorithm labels on the call event, not its receiver ([ab64867](https://github.com/getappmap/appmap-ruby/commit/ab64867d87cbe64d97b5447409c339b44916aed1))
+
 # [1.3.0](https://github.com/getappmap/appmap-ruby/compare/v1.2.0...v1.3.0) (2026-12-07)
 
 ### Bug Fixes
